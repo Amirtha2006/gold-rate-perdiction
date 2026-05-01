@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura | Premium Gold Price Predictor</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow glow-1"></div>
+        <div class="glow glow-2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <h1>Aura</h1>
+            </div>
+            <p class="subtitle">AI-Powered Gold Price Forecasting</p>
+        </header>
+
+        <main>
+            <div class="dashboard-grid">
+                <!-- Metrics Panel -->
+                <div class="glass-panel metrics-panel fade-in slide-up">
+                    <div class="metric-card">
+                        <h3>24K Gold <span>(₹/g)</span></h3>
+                        <div class="price-val" id="price-24k">--</div>
+                        <div class="price-change positive" id="change-24k">
+                            <span class="arrow">📈</span> <span class="val">--</span>
+                        </div>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="metric-card">
+                        <h3>22K Gold <span>(₹/g)</span></h3>
+                        <div class="price-val" id="price-22k">--</div>
+                        <div class="price-change positive" id="change-22k">
+                            <span class="arrow">📈</span> <span class="val">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prediction Controls -->
+                <div class="glass-panel controls-panel fade-in slide-up delay-1">
+                    <h3>Forecast Horizon</h3>
+                    <p>Select days to predict using the Random Forest model.</p>
+                    
+                    <div class="slider-container">
+                        <input type="range" id="days-slider" min="1" max="30" value="7" class="slider">
+                        <div class="slider-val"><span id="days-val">7</span> Days</div>
+                    </div>
+                    
+                    <button id="predict-btn" class="primary-btn">
+                        <span class="btn-text">Generate Forecast</span>
+                        <div class="loader hidden" id="btn-loader"></div>
+                    </button>
+                </div>
+
+                <!-- Chart Panel -->
+                <div class="glass-panel chart-panel fade-in slide-up delay-2">
+                    <div class="chart-header">
+                        <h2>Price Trends & Forecast</h2>
+                        <div class="legend-custom">
+                            <div class="legend-item"><span class="dot gold"></span> 24K Historical</div>
+                            <div class="legend-item"><span class="dot gold-dash"></span> 24K Predicted</div>
+                            <div class="legend-item"><span class="dot silver"></span> 22K Historical</div>
+                            <div class="legend-item"><span class="dot silver-dash"></span> 22K Predicted</div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="goldChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Forecast Table Panel -->
+            <div class="glass-panel table-panel fade-in slide-up delay-2 hidden" id="forecast-table-panel" style="margin-top: 1.5rem;">
+                <div class="chart-header" style="margin-bottom: 1rem;">
+                    <h2>Forecasted Values</h2>
+                </div>
+                <div class="table-container">
+                    <table class="forecast-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>24K Predicted</th>
+                                <th>22K Predicted</th>
+                            </tr>
+                        </thead>
+                        <tbody id="forecast-tbody">
+                            <!-- populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
